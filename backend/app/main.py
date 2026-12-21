@@ -1,4 +1,5 @@
 from app.routes.health import router as health_router
+from app.routes.documents import router as documents_router
 from fastapi import FastAPI
 
 app = FastAPI(
@@ -8,7 +9,7 @@ app = FastAPI(
 )
 #app is our main FastAPI application object.
 app.include_router(health_router)
-
+app.include_router(documents_router)
 @app.get("/")
 def home():
     return {
