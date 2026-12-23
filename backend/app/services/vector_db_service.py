@@ -47,14 +47,17 @@ def search_similar_chunks(query_embedding, top_k=3):
     )
 
     retrieved_chunks = []
-
+    DISTANCE_THRESHOLD = 1.2
     for i in range(len(results["documents"][0])):
-
+        distance = results["distances"][0][i]
+        if distance > DISTANCE_THRESHOLD:
+            continue
         retrieved_chunks.append({
-            "text": results["documents"][0][i],
-            "page": results["metadatas"][0][i]["page"],
-            "source": results["metadatas"][0][i]["source"],
-            "distance": results["distances"][0][i]
-        })
+              "text": results["documents"][0][i],
+              "page": results["metadatas"][0][i]["page"],
+              "source": results["metadatas"][0][i]["source"],
+              "distance": distance
+})
+        
 
     return retrieved_chunks
