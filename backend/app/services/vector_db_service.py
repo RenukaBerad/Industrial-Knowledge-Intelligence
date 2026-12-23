@@ -38,3 +38,23 @@ def store_embeddings(chunks, embeddings, document_name):
     )
 
     return len(ids)
+
+def search_similar_chunks(query_embedding, top_k=3):
+
+    results = collection.query(
+        query_embeddings=[query_embedding.tolist()],
+        n_results=top_k
+    )
+
+    retrieved_chunks = []
+
+    for i in range(len(results["documents"][0])):
+
+        retrieved_chunks.append({
+            "text": results["documents"][0][i],
+            "page": results["metadatas"][0][i]["page"],
+            "source": results["metadatas"][0][i]["source"],
+            "distance": results["distances"][0][i]
+        })
+
+    return retrieved_chunks

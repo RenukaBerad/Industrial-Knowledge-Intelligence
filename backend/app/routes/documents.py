@@ -1,5 +1,6 @@
 from app.services.pdf_service import extract_text_from_pdf
 from fastapi import APIRouter, UploadFile, File, HTTPException
+from app.services.indexing_service import index_document
 from pathlib import Path
 
 router = APIRouter()
@@ -25,10 +26,9 @@ async def upload_document(file: UploadFile = File(...)):
     with open(file_path, "wb") as f:
         f.write(content)
 
-    extracted_pages = extract_text_from_pdf(file_path)
-    return {
-    "message": "PDF uploaded and text extracted successfully",
-    "filename": file.filename,
-    "total_pages": len(extracted_pages),
-    "extracted_text": extracted_pages
+    result = index_document(file_path, file.filename)
+    return  {
+    "message": result["message"],
+    "filename": result["document_name"],
+    "total_chunks": result["total_chunks"]
 }

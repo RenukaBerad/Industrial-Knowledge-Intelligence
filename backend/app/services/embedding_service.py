@@ -11,3 +11,9 @@ def generate_embeddings(chunks):
     embeddings = model.encode(texts)
 
     return embeddings
+
+def generate_query_embedding(question):
+
+    embedding = model.encode(question)
+
+    return embedding
