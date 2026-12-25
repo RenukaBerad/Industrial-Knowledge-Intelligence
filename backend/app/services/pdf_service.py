@@ -1,21 +1,22 @@
-import fitz  # PyMuPDF
+import pymupdf
 import re
+
+
 def extract_text_from_pdf(filepath):
-    document = fitz.open(filepath)
 
-    extracted_pages = []
+    with pymupdf.open(filepath) as document:
 
-    for page_number,page in enumerate(document):
+        extracted_pages = []
 
-        text = page.get_text()
-        text = clean_text(text)
+        for page_number, page in enumerate(document):
 
-        extracted_pages.append({
-            "page" : page_number+1,
-            "text" : text
-        })
+            text = page.get_text()
+            text = clean_text(text)
 
-    document.close()
+            extracted_pages.append({
+                "page": page_number + 1,
+                "text": text
+            })
 
     return extracted_pages
 

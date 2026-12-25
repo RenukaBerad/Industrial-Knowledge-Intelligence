@@ -61,3 +61,9 @@ def search_similar_chunks(query_embedding, top_k=3):
         
 
     return retrieved_chunks
+
+def delete_document_embeddings(document_name):
+
+    collection.delete(
+        where={"source": document_name}
+    )
